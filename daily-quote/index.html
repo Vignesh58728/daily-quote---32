@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote of the day</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="quote-box">
+        <h2>Quote of the day</h2>
+        <blockquote id="quote">Loading...</blockquote>
+        <span id="author">Loading...</span>
+        <div class="buttons">
+            <button onclick="getquote(api_url)" class="new-quote-btn">New Quote</button>
+            <button onclick="tweet()" class="tweet-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path
+                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z">
+                    </path>
+                </svg>
+                Post
+            </button>
+        </div>
+        <div class="footer-text">POWER BY VICKYZZ PROJECT</div>
+    </div>
+
+    <script>
+        const quote = document.getElementById("quote");
+        const author = document.getElementById("author");
+        const api_url = "https://api.quotable.io/random";
+
+        async function getquote(url) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Network response was not ok');
+                var data = await response.json();
+
+                quote.innerHTML = data.content;
+                author.innerHTML = data.author;
+            } catch (error) {
+                quote.innerHTML = "An error occurred while fetching the quote.";
+                author.innerHTML = "Unknown";
+            }
+        }
+
+        getquote(api_url);
+
+        // Automatically generate a new quote every 15 seconds
+        setInterval(() => {
+            getquote(api_url);
+        }, 15000);
+
+        function tweet() {
+            window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(quote.innerHTML + " ---- by " + author.innerHTML), "Tweet Window", "width=600, height=300");
+        }
+
+    </script>
+
+    <a href="https://www.youtube.com/channel/UCkjoHfkLEy7ZT4bA2myJ8xA?sub_confirmation=1" class="watch-link">Watch More
+        Videos</a>
+</body>
+
+</html>
